@@ -2,228 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta 
-name="viewport" 
-content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Recursive:MONO@1&display=swap" 
-rel="stylesheet"> 
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>drew-xavier-warkentin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:MONO@1&display=swap">
 <style>
-:root {
-	color-scheme: light;
-	--ink: #000;
-	--paper: #fff;
-	box-sizing: border-box;
-	padding-top: env(safe-area-inset-top, 0px);
-	padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { 
-	height: 100%; 
-	scroll-padding-top: 
-		env(safe-area-inset-top, 0px); 
-}
-body {
-	margin: 0;
-	min-height: 100%;
-	display: grid;
-	place-items: center;
-	padding: clamp(10px, 3vw, 32px);
-	background: var(--paper);
-	color: var(--ink);
-	font-family: "Recursive", monospace; 
-}
-/* The shader canvas sits behind everything */
-#wave {
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	z-index: 0;
-}
-/* Double frame from the sketch */
-.outer {
-	width: min(1000px, 100%);
-	position: relative;
-	z-index: 1;
-	border: 1px solid var(--ink);
-	border-radius: 14px;
-	background: color-mix(in srgb, var(--paper) 70%, transparent);
-}
-
-.controls {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-end;
-	align-items: center;
-	gap: 8px 24px;
-	padding: 12px 20px;
-	border-bottom: 1px solid var(--ink);
-}
-
-main {
-	background: transparent;
-	min-height: 480px;
-	padding: clamp(20px, 4vw, 44px);
-	display: grid;
-	grid-template-columns: 1.2fr 1fr;
-	grid-template-rows: auto 1fr auto;
-	column-gap: 32px;
-}
-
-h1 {
-	grid-column: 1 / -1;
-	margin: 0 0 28px;
-	font-size: clamp(2rem, 5vw, 3.4rem);
-	font-weight: 400;
-	overflow-wrap: anywhere;
-}
-
-ul { 
-	margin: 0; 
-	padding: 0; 
-	list-style: none; 
-	font-size: 1.6rem; 
-	line-height: 1.5; 
-}
-
-li::before { content: "| "; }
-
-h2 {
-	margin: 0 0 8px;
-	padding-bottom: 4px;
-	width: 4.5rem;
-	border-bottom: 2px dashed var(--ink);
-	font-size: 1.6rem;
-	font-weight: 400;
-}
-
-a { color: inherit; text-decoration: none; }
-
-a:hover { 
-	background: var(--ink); 
-	color: var(--paper); 
-	text-decoration: underline;
-}
-
-:focus-visible { 
-	outline: 3px solid var(--ink); 
-	outline-offset: 3px; 
-}
-
-.contact { 
-	grid-column: 1 / -1; 
-	margin: 32px 0 0; 
-	overflow-wrap: anywhere; 
-	display: flex; 
-	flex-wrap: wrap; 
-	align-items: center; 
-	gap: 8px 16px; 
-}
-
-#copy { 
-	border-left: 2px solid var(--ink); 
-	padding: 4px 12px; 
-}
-
-label { 
-	display: block; 
-	margin-bottom: 6px; 
-}
-
-.row { 
-	display: flex; 
-	max-width: 360px; 
-}
-
-input, button {
-	font: inherit;
-	border: 2px solid var(--ink);
-	border-radius: 0;
-	padding: 8px 10px;
-}
-
-input { 
-	flex: 1; 
-	min-width: 0; 
-	background: var(--paper); 
-	color: var(--ink); 
-}
-
-button { 
-	border-left: 0; 
-	background: var(--ink); 
-	color: var(--paper); 
-	cursor: pointer; 
-}
-
-:root.dark { 
-	color-scheme: dark; --ink: #fff; 
-	--paper: #0a0a0a; 
-}
-
-.now span, nav a { 
-	padding: 0 6px; 
-	transition: background .15s, color .15s; 
-}
-
-.now span:hover { 
-	background: var(--ink); color: var(--paper); 
-}
-
-.view { 
-	display: none; grid-column: 1 / -1; 
-}
-
-main:not([data-view="home"]) { 
-	display: flex; 
-	flex-direction: column; 
-}
-
-main:not([data-view="home"]) > :is(h1, nav, .now, .contact) { 
-	display: none; 
-}
-
-main[data-view="projects"] #view-projects, main[data-view="wiki"] #view-wiki { 
-	display: block; 
-	flex: 1; 
-}
-
-.view h1 { margin: 16px 0 24px; }
-
-.back { font-size: 1.2rem; }
-
-article { padding: 14px 18px; margin-bottom: 14px; }
-
-h3 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 400; }
-
-article p { margin: 0; line-height: 1.5; }
-
-.now-head { 
-	display: flex; 
-	flex-wrap: wrap; 
-	align-items: baseline; 
-	gap: 4px 16px; 
-}
-
-#clock { font-size: .95rem; }
-
-.toggle { cursor: pointer; }
-
-.toggle input { accent-color: var(--ink); }
-
-#color { border-left: 2px solid var(--ink); padding: 4px 12px; }
-
-@media (max-width: 600px) {
-	main { 
-		grid-template-columns: 1fr; 
-		grid-template-rows: none; 
-		min-height: 0; 
+  :root {
+    color-scheme: light;
+    --ink: #000;
+    --paper: #fff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { 
+		height: 100%; 
+		scroll-padding-top: env(safe-area-inset-top, 0px); 
 	}
-	section { margin-top: 32px; }
-}
-
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 3vw, 32px);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Recursive", monospace;
+  }
+  /* The shader canvas sits behind everything */
+  #wave {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  /* Double frame from the sketch */
+  .outer {
+    width: min(1000px, 100%);
+		position: relative;
+		z-index: 1;
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--ink);
+  }
+  main {
+    background: transparent;
+    min-height: 480px;
+    padding: clamp(20px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 32px;
+  }
+  h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 28px;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  ul { 
+		margin: 0; 
+		padding: 0; 
+		list-style: none; 
+		font-size: 1.6rem; 
+		line-height: 1.5; 
+	}
+  li::before { content: "| "; }
+  h2 {
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    width: 4.5rem;
+    border-bottom: 2px dashed var(--ink);
+    font-size: 1.6rem;
+    font-weight: 400;
+  }
+  a { 
+		color: inherit; 
+		text-decoration: none; 
+	}
+  a:hover { 
+		background: var(--ink); 
+		color: var(--paper); 
+	}
+  :focus-visible { 
+		outline: 3px solid var(--ink); 
+		outline-offset: 3px; 
+	}
+  .contact { 
+		grid-column: 1 / -1; 
+		margin: 32px 0 0; 
+		overflow-wrap: anywhere; 
+		display: flex; 
+		flex-wrap: wrap; 
+		align-items: center; 
+		gap: 8px 16px; 
+	}
+  #copy { 
+		border-left: 2px solid var(--ink); 
+		padding: 4px 12px; 
+	}
+  label { 
+		display: block; 
+		margin-bottom: 6px; 
+	}
+  .row { 
+		display: flex; 
+		max-width: 360px; 
+	}
+  input, button {
+    font: inherit;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 8px 10px;
+  }
+  input { 
+		flex: 1; 
+		min-width: 0; 
+		background: var(--paper); 
+		color: var(--ink); 
+	}
+  button { 
+		border-left: 0; 
+		background: var(--ink); 
+		color: var(--paper); 
+		cursor: pointer; 
+	}
+  :root.dark { 
+		color-scheme: dark; 
+		--ink: #fff; 
+		--paper: #0a0a0a; 
+	}
+  .now span, nav a { 
+		padding: 0 6px; 
+		transition: background 
+			.15s, 
+		color .15s; 
+	}
+  .now span:hover { 
+		background: var(--ink); 
+		color: var(--paper); 
+	}
+  h3 { 
+		margin: 0 0 4px; 
+		font-size: 1.4rem; 
+		font-weight: 400; 
+	}
+  article p { 
+		margin: 0; 
+		line-height: 1.5; 
+	}
+  .now-head { 
+		display: flex; 
+		flex-wrap: wrap; 
+		align-items: baseline; 
+		gap: 4px 16px; 
+	}
+  #clock { font-size: .95rem; }
+  .toggle { cursor: pointer; }
+  .toggle input { accent-color: var(--ink); }
+  #color { 
+		border-left: 2px solid var(--ink); 
+		padding: 4px 12px; 
+	}
+  @media (max-width: 600px) {
+    main { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+    section { margin-top: 32px; }
+  }
+  main { grid-template-columns: minmax(0, 1fr) max-content; }
+  @media (min-width: 861px) { .now li { white-space: nowrap; } }
+  @media (max-width: 860px) {
+    main { 
+			grid-template-columns: 1fr; 
+			grid-template-rows: none; 
+		}
+    .now { margin-top: 32px; }
+  }
+  dialog {
+    width: min(760px, calc(100% - 24px));
+    max-height: 85vh;
+    padding: 20px clamp(16px, 4vw, 32px);
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+  }
+  dialog h2 { 
+		width: auto; 
+		display: inline-block; 
+	}
+  dialog::backdrop { background: rgb(0 0 0 / .45); }
+  dialog button { 
+		border: 2px solid var(--ink); 
+		padding: 4px 12px; 
+	}
+  .close { float: right; }
+  dialog article { 
+		border-top: 1px solid var(--ink); 
+		padding: 16px 0 0; 
+	}
+  dialog .word { 
+		background: none; 
+		color: inherit; 
+		border: 0; 
+		padding: 0; 
+		text-decoration: underline; 
+	}
+  #shot { 
+		display: block; 
+		max-width: 100%; 
+		max-height: 55vh; 
+		margin: 0 auto; 
+	}
+  #shot[hidden] { display: none; }
+  #missing { 
+		border: 2px dashed var(--ink); 
+		padding: 48px 16px; 
+		text-align: center; 
+		overflow-wrap: anywhere; 
+	}
+  .nav-row { 
+		display: flex; 
+		justify-content: space-between; 
+		margin-top: 12px; 
+	}
 </style>
 </head>
 <body>
@@ -236,154 +249,207 @@ article p { margin: 0; line-height: 1.5; }
     </div>
     <main>
       <h1>Andrew Warkentin</h1>
-			<!-- Navigation bar -->
+
       <nav>
         <ul>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#wiki">Wiki</a></li>
         </ul>
       </nav>
-			<!-- Now section -->
+
       <section class="now">
-        <div class="now-head">
-					<h2>
-						<a href="https://nowpage.co/what-is-a-now-page" target="_blank">
-							Now
-						</a>
-					</h2>
-					<time id="clock"></time></div>
+        <div class="now-head"><h2><a href="https://nowpage.co/what-is-a-now-page" target="_blank">Now</a></h2><time id="clock"></time></div>
         <ul>
-					<li>
-						<span>job applications</span><small>zzz</small>
-					</li>
-					<li><span>game-programming with love2d</span>
-						<small><a href="https://www.love2d.org/">love2d</a></small>
-					</li>
-					<li>
-						<span>Adding movies to 
-						</span>
-						<small>
-							<a href="https://letterboxd.com/DONTTESTME/" target="_blank">
-								my letterboxd
-							</a>
-						</small>
-					</li>
-					<li>
-						<span> this website! </span>
-					</li>
+          <li><span>job applications</span> <small>zzz</small></li>
+          <li><span>game-programming with love2d</span> <small><a href="https://www.love2d.org/" target="_blank">love2d</a></small></li>
+          <li><span>Adding movies to</span> <small><a href="https://letterboxd.com/DONTTESTME/" target="_blank">my letterboxd</a></small></li>
+          <li><span>this website!</span></li>
         </ul>
       </section>
 
-			<!-- Contact section -->
       <p class="contact"><span id="address">Contact [at] myemail [dot] com</span>
         <button type="button" id="copy">Copy</button></p>
-
-			<!-- Projects page -->
-      <div class="view" id="view-projects">
-        <a class="back" href="#home">&larr; Back</a>
-        <h1>Projects</h1>
-				<article>
-					<h3>| Durak ..
-						<small> 
-							<a href="https://github.com/TESTMEEEE/durak" target="_blank">github</a>
-							<a href="https://crates.io/crates/durak" target="_blank">crates.io</a>
-						</small> 
-					</h3>
-					<p>
-					A classic card Game against a computer opponent with a Terminal User Interface.
-					</p>
-					<p> Made with <a href="https://rust-lang.org/" target="_blank">
-						Rust</a>, 
-					<a href="https://crates.io/crates/crossterm" target="_blank">
-						Crossterm</a>, and 
-					<a href="https://ratatui.rs/" target="_blank">
-						Ratatui
-					</a>
-					</p>
-				</article>
-        <article>
-					<h3>| Monkey Compiler ..
-						<small>
-							<a href="https://github.com/TESTMEEEE/monkey-odin" target="_blank">
-								github
-							</a>
-						</small>
-					</h3>
-					<p>Compiler for the <a href="https://monkeylang.org/" target="_blank">
-						Monkey Programming Languge
-					</a> 
-					</p>
-				</article>
-      </div>
-
-			<!-- Wiki Page -->
-      <div class="view" id="view-wiki">
-        <a class="back" href="#home">&larr; Back</a>
-        <h1>Wiki</h1>
-        <article><h3>First note</h3><p>Write your first wiki entry here.</p></article>
-      </div>
 
     </main>
   </div>
 
-<script type="module"> 
-//! COPYRIGHT TESTMEEE 2026
-//! LICENSE MIT
+  <!-- Projects pop-up -->
+  <dialog id="projects" aria-labelledby="projects-title">
+    <button type="button" class="close">Close</button>
+    <h2 id="projects-title">Projects</h2>
+
+    <!-- data-shots: screenshot files, separated by commas -->
+    <article>
+      <h3>Durak <small><a href="https://github.com/TESTMEEEE/durak" target="_blank">github</a> <a href="https://crates.io/crates/durak" target="_blank">crates.io</a></small></h3>
+      <p>A classic card game against a computer opponent with a Terminal User Interface.</p>
+      <p>Made with <a href="https://rust-lang.org/" target="_blank">Rust</a>, <a href="https://crates.io/crates/crossterm" target="_blank">Crossterm</a>, and <a href="https://ratatui.rs/" target="_blank">Ratatui</a>.</p>
+      <button type="button" class="shots" data-name="Durak" data-shots="screenshots/durak-1.png,screenshots/durak-2.png">Screenshots</button>
+    </article>
+
+    <article>
+      <h3>Monkey Compiler <small><a href="https://github.com/TESTMEEEE/monkey-odin" target="_blank">github</a></small></h3>
+      <p>Compiler for the <a href="https://monkeylang.org/" target="_blank">Monkey Programming Language</a></p>
+      <button type="button" class="shots" data-name="Monkey Compiler" data-shots="screenshots/monkey-1.png">Screenshots</button>
+    </article>
+  </dialog>
+
+  <!-- Image viewer, opens on top of Projects -->
+  <dialog id="viewer" aria-label="Screenshots">
+    <button type="button" class="close">Close</button>
+    <p id="caption"></p>
+    <img id="shot" alt="">
+    <p id="missing" hidden></p>
+    <div class="nav-row">
+      <button type="button" id="prev">&larr; Prev</button>
+      <button type="button" id="next">Next &rarr;</button>
+    </div>
+  </dialog>
+
+  <!-- Wiki pop-up -->
+  <dialog id="wiki" aria-label="Wiki">
+    <button type="button" class="close">Close</button>
+    <button type="button" id="clear">Clear</button>
+    <div id="pages"></div>
+  </dialog>
+
+<script>
 const PARAM1 = 1.0; // grain seed scale
 const PARAM2 = 0.3; // grain strength
 const PARAM3 = 2.2; // noise zoom (higher = smaller shapes)
 
-/// show the view named in the address (#projects, #wiki or home)
-const main = document.querySelector("main");
+// #projects and #wiki open pop-ups, so the browser's back button closes them
+const boxes = ["projects", "wiki"].map(id => document.getElementById(id));
+const viewer = document.getElementById("viewer");
 const showView = () => {
-	const name = location.hash.slice(1);
-	main.dataset.view = ["projects", "wiki"].includes(name) ? name : "home";
+  const name = location.hash.slice(1);
+  if (viewer.open) viewer.close();
+  boxes.forEach(box => {
+    if (box.id === name && !box.open) box.showModal();
+    if (box.id !== name && box.open) box.close();
+  });
 };
+boxes.forEach(box => box.addEventListener("close", () => {
+  if (location.hash === "#" + box.id) location.hash = "home";
+}));
+document.querySelectorAll(".close").forEach(b =>
+  b.addEventListener("click", () => b.closest("dialog").close()));
 addEventListener("hashchange", showView);
 showView();
 
-/// current date and time, in the visitor's own time zone
+// image viewer
+const shot = document.getElementById("shot");
+const missing = document.getElementById("missing");
+let shots = [], index = 0, project = "";
+const showShot = step => {
+  index = (index + step + shots.length) % shots.length;
+  shot.hidden = false;
+  missing.hidden = true;
+  shot.alt = `${project} screenshot ${index + 1}`;
+  shot.src = shots[index];
+  document.getElementById("caption").textContent = `${project} ${index + 1} / ${shots.length}`;
+};
+shot.addEventListener("error", () => {
+  shot.hidden = true;
+  missing.hidden = false;
+  missing.textContent = "Add a screenshot at " + shots[index];
+});
+document.querySelectorAll(".shots").forEach(b => b.addEventListener("click", () => {
+  shots = b.dataset.shots.split(",");
+  project = b.dataset.name;
+  index = 0;
+  showShot(0);
+  viewer.showModal();
+}));
+document.getElementById("prev").addEventListener("click", () => showShot(-1));
+document.getElementById("next").addEventListener("click", () => showShot(1));
+viewer.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showShot(-1);
+  if (e.key === "ArrowRight") showShot(1);
+});
+
+// wiki: WikiWords (two or more capitalized words joined) become links
+const wiki = {
+  FrontPage: "Welcome to my wiki. Start with my ProjectList, or see the NowPage.",
+  ProjectList: "Things I have made: DurakGame and MonkeyCompiler. There is also ThisWebsite.",
+  NowPage: "Job applications, GameProgramming, adding movies to my letterboxd and ThisWebsite.",
+  DurakGame: "A card game in Rust with a terminal interface. Back to the ProjectList.",
+  MonkeyCompiler: "A compiler for the Monkey language. Back to the ProjectList.",
+  GameProgramming: "Currently making games with love2d. Related: NowPage.",
+  ThisWebsite: "HTML, CSS and a WebGL GrainShader.",
+  GrainShader: "Layered value noise, warped and jittered into fine dots. Part of ThisWebsite."
+};
+const pages = document.getElementById("pages");
+const openPage = name => {
+  let page = document.getElementById("page-" + name);
+  if (!page) {
+    page = document.createElement("article");
+    page.id = "page-" + name;
+    page.tabIndex = -1;
+    const title = document.createElement("h3");
+    title.textContent = name;
+    const text = document.createElement("p");
+    // splitting on a captured pattern puts the WikiWords at the odd positions
+    (wiki[name] || "This page has not been written yet.")
+      .split(/\b((?:[A-Z][a-z]+){2,})\b/)
+      .forEach((part, i) => {
+        if (i % 2 === 0) return text.append(part);
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "word";
+        link.textContent = wiki[part] ? part : part + "?";
+        link.addEventListener("click", () => openPage(part));
+        text.append(link);
+      });
+    page.append(title, text);
+    pages.append(page);
+  }
+  if (pages.children.length > 1) {
+    page.scrollIntoView({ block: "nearest" });
+    page.focus({ preventScroll: true });
+  }
+};
+openPage("FrontPage");
+
+// Clear: drop the reading trail and start again at the FrontPage
+document.getElementById("clear").addEventListener("click", () => {
+  pages.replaceChildren();
+  openPage("FrontPage");
+  document.getElementById("wiki").scrollTop = 0;
+});
+
+// current date and time, in the visitor's own time zone
 const clock = document.getElementById("clock");
 const tick = () => {
-	const now = new Date();
-	clock.dateTime = now.toISOString();
-	clock.textContent = now.toLocaleString(undefined, {
-		dateStyle: "medium",
-		timeStyle: "short",
-	});
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = now.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 };
 tick();
 setInterval(tick, 1000);
 
-/// the address is put together here so it isn't sitting whole in the page source
-const address = ["contact", ["drewxavierwarkentin", "com"].join(".")].join(
-	String.fromCharCode(64),
-);
+// the address is put together here so it isn't sitting whole in the page source
+const address = ["contact", ["drewxavierwarkentin", "com"].join(".")].join(String.fromCharCode(64));
 const addressText = document.getElementById("address");
 const copy = document.getElementById("copy");
 addressText.textContent = address;
 copy.addEventListener("click", async () => {
-	try {
-		await navigator.clipboard.writeText(address);
-		copy.textContent = "Copied!";
-	} catch (e) {
-		// copying was blocked: highlight the text so it can be copied by hand
-		getSelection().selectAllChildren(addressText);
-		copy.textContent = "Press Ctrl/Cmd+C";
-	}
-	setTimeout(() => (copy.textContent = "Copy"), 2000);
+  try {
+    await navigator.clipboard.writeText(address);
+    copy.textContent = "Copied!";
+  } catch (e) {
+    // copying was blocked: highlight the text so it can be copied by hand
+    getSelection().selectAllChildren(addressText);
+    copy.textContent = "Press Ctrl/Cmd+C";
+  }
+  setTimeout(() => copy.textContent = "Copy", 2000);
 });
 
-/// lights toggle: swaps the page colors and remembers the choice
+// lights toggle: swaps the page colors and remembers the choice
 const lights = document.getElementById("lights");
-try {
-	lights.checked = localStorage.getItem("lightsOff") === "1";
-} catch (e) {}
+try { lights.checked = localStorage.getItem("lightsOff") === "1"; } catch (e) {}
 const setLights = () => {
-	document.documentElement.classList.toggle("dark", lights.checked);
-	try {
-		localStorage.setItem("lightsOff", lights.checked ? "1" : "0");
-	} catch (e) {}
+  document.documentElement.classList.toggle("dark", lights.checked);
+  try { localStorage.setItem("lightsOff", lights.checked ? "1" : "0"); } catch (e) {}
 };
 lights.addEventListener("change", setLights);
 setLights();
@@ -392,172 +458,131 @@ const canvas = document.getElementById("wave");
 const gl = canvas.getContext("webgl", { antialias: false });
 
 const vertexSrc = `
-attribute vec2 p;
-varying vec2 vUv;
-void main() { vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }
-`
+  attribute vec2 p;
+  varying vec2 vUv;
+  void main() { vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }
+`;
 
 const fragmentSrc = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform float time, seed, param1, param2, param3;
-uniform vec3 back, front;
-uniform vec4 box; // panel center and half size, in pixels
-varying vec2 vUv;
-#define PI 3.141592653589793
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+  uniform float time, seed, param1, param2, param3;
+  uniform vec3 back, front;
+  uniform vec4 box; // panel center and half size, in pixels
+  varying vec2 vUv;
+  #define PI 3.141592653589793
 
-/// a repeatable "random" number for any point
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
-/// value noise: random values on a grid, smoothly blended
-float noise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	float bottom = mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x);
-	float top = mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x);
-	return mix(bottom, top, f.y);
-}
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float bottom = mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x);
+    float top = mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x);
+    return mix(bottom, top, f.y);
+  }
 
-/// layers: each one twice as detailed and half as strong
-float fbm(vec2 p) {
-	float sum = 0.0, strength = 0.5;
-	for (int i = 0; i < 5; i++) {
-		sum += strength * noise(p);
-		p = p * 2.0 + 17.0;
-		strength *= 0.5;
-	}
-	return sum / 0.96875;
-}
+  float fbm(vec2 p) {
+    float sum = 0.0, strength = 0.5;
+    for (int i = 0; i < 5; i++) {
+      sum += strength * noise(p);
+      p = p * 2.0 + 17.0;
+      strength *= 0.5;
+    }
+    return sum / 0.96875;
+  }
 
-/// warping: noise bends the coordinates of more noise
-float pattern(vec2 p) {
-	float t = time * 0.12;
-	vec2 bend = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(4.0, -t)));
-	return fbm(p + 2.0 * bend - vec2(t, 0.0));
-}
+  float pattern(vec2 p) {
+    float t = time * 0.12;
+    vec2 bend = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(4.0, -t)));
+    return fbm(p + 2.0 * bend - vec2(t, 0.0));
+  }
 
-void main() {
-	vec2 cell = mod(floor(gl_FragCoord.xy * param1), 1024.0);
-	float angle = hash(cell + 37.0) * 2.0 * PI;
-	// grain: each pixel samples a slightly random spot
-	vec2 jitter = param2 * hash(cell) * vec2(cos(angle), sin(angle));
-	float n = pattern(vUv * vec2(3.0, 2.0) * param3 + jitter);
-	n = smoothstep(0.42, 0.75, n);
-	vec3 col = mix(back, front, n);
-	// soft shadow around the panel (a glow when the lights are off)
-	float d = length(max(abs(gl_FragCoord.xy - box.xy) - box.zw, 0.0));
-	float halo = exp(-d / 30.0);
-	col = mix(col, vec3(back.r < 0.5 ? 1.0 : 0.0), halo * 0.35);
-	gl_FragColor = vec4(col, 1.0);
-}
-`
+  void main() {
+    vec2 cell = mod(floor(gl_FragCoord.xy * param1), 1024.0);
+    float angle = hash(cell + 37.0) * 2.0 * PI;
+    // 5. grain: each pixel samples a slightly random spot
+    vec2 jitter = param2 * hash(cell) * vec2(cos(angle), sin(angle));
+    float n = pattern(vUv * vec2(3.0, 2.0) * param3 + jitter);
+    n = smoothstep(0.42, 0.75, n);
+    vec3 col = mix(back, front, n);
+    // soft shadow around the panel (a glow when the lights are off)
+    float d = length(max(abs(gl_FragCoord.xy - box.xy) - box.zw, 0.0));
+    float halo = exp(-d / 30.0);
+    col = mix(col, vec3(back.r < 0.5 ? 1.0 : 0.0), halo * 0.35);
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
 
 function shader(type, src) {
-	const s = gl.createShader(type);
-	gl.shaderSource(s, src);
-	gl.compileShader(s);
-	if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-		console.error(gl.getShaderInfoLog(s));
-		gl.deleteShader(s);
-		return null;
-	}
-	return s;
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  return s;
 }
 
 // Without WebGL the page just stays white
 if (gl) {
-	const prog = gl.createProgram();
-	const vert = shader(gl.VERTEX_SHADER, vertexSrc);
-	const frag = shader(gl.FRAGMENT_SHADER, fragmentSrc);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vertexSrc));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fragmentSrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
 
-	if (!vert || !frag) {
-		throw new Error("Shader compilation failed");
-	}
-	gl.attachShader(prog, vert);
-	gl.attachShader(prog, frag);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const p = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(p);
+  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
 
-	gl.linkProgram(prog);
-	if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-		throw new Error(gl.getProgramInfoLog(prog));
-	}
-	gl.useProgram(prog);
+  const u = name => gl.getUniformLocation(prog, name);
+  const back = u("back");
 
-	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-	gl.bufferData(
-		gl.ARRAY_BUFFER,
-		new Float32Array([-1, -1, 3, -1, -1, 3]),
-		gl.STATIC_DRAW,
-	);
-	const p = gl.getAttribLocation(prog, "p");
-	gl.enableVertexAttribArray(p);
-	gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  // button: step through the colors and remember the current one
+  const button = document.getElementById("color");
+  const colors = ["#808080", "#404040", "#4a7fd0", "#3f9b6b", "#8a63c7", "#d9584a", "#e08a2e"];
+  const front = u("front");
+  let current = 0;
+  try { current = Math.max(0, colors.indexOf(localStorage.getItem("bgColor"))); } catch (e) {}
+  const setColor = () => {
+    const hex = colors[current];
+    const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+    gl.uniform3f(front, ...rgb);
+    try { localStorage.setItem("bgColor", hex); } catch (e) {}
+  };
+  button.addEventListener("click", () => {
+    current = (current + 1) % colors.length;
+    setColor();
+  });
+  setColor();
+  gl.uniform1f(u("seed"), 0);
+  gl.uniform1f(u("param1"), PARAM1);
+  gl.uniform1f(u("param2"), PARAM2);
+  gl.uniform1f(u("param3"), PARAM3);
+  const time = u("time");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-	const u = (name) => gl.getUniformLocation(prog, name);
-	const back = u("back");
-
-	// button: step through the colors and remember the current one
-	const button = document.getElementById("color");
-	const colors = [
-		"#808080",
-		"#404040",
-		"#4a7fd0",
-		"#3f9b6b",
-		"#8a63c7",
-		"#d9584a",
-		"#e08a2e",
-	];
-	const front = u("front");
-	let current = 0;
-	try {
-		current = Math.max(0, colors.indexOf(localStorage.getItem("bgColor")));
-	} catch (e) {}
-	const setColor = () => {
-		const hex = colors[current];
-		const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-		gl.uniform3f(front, ...rgb);
-		try {
-			localStorage.setItem("bgColor", hex);
-		} catch (e) {}
-	};
-	button.addEventListener("click", () => {
-		current = (current + 1) % colors.length;
-		setColor();
-	});
-	setColor();
-	gl.uniform1f(u("seed"), 0);
-	gl.uniform1f(u("param1"), PARAM1);
-	gl.uniform1f(u("param2"), PARAM2);
-	gl.uniform1f(u("param3"), PARAM3);
-	const time = u("time");
-	const still = matchMedia("(prefers-reduced-motion: reduce)");
-
-	function draw(ms) {
-		const w = canvas.clientWidth,
-			h = canvas.clientHeight;
-		if (canvas.width !== w || canvas.height !== h) {
-			canvas.width = w;
-			canvas.height = h;
-			gl.viewport(0, 0, w, h);
-		}
-		const shade = lights.checked ? 0.04 : 1.0;
-		gl.uniform3f(back, shade, shade, shade);
-		const r = document.querySelector(".outer").getBoundingClientRect();
-		gl.uniform4f(
-			u("box"),
-			r.left + r.width / 2,
-			h - (r.top + r.height / 2),
-			r.width / 2,
-			r.height / 2,
-		);
-		gl.uniform1f(time, still.matches ? 0 : ms * 0.001);
-		gl.drawArrays(gl.TRIANGLES, 0, 3);
-		requestAnimationFrame(draw);
-	}
-	requestAnimationFrame(draw);
+  function draw(ms) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    const shade = lights.checked ? 0.04 : 1.0;
+    gl.uniform3f(back, shade, shade, shade);
+    const r = document.querySelector(".outer").getBoundingClientRect();
+    gl.uniform4f(u("box"), r.left + r.width / 2, h - (r.top + r.height / 2), r.width / 2, r.height / 2);
+    gl.uniform1f(time, still.matches ? 0 : ms * 0.001);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 }
 </script>
 </body>
