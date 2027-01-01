@@ -2,10 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta 
+name="viewport" 
+content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>drew-xavier-warkentin</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:MONO@1&display=swap">
+<link 
+rel="stylesheet" 
+href="https://fonts.googleapis.com/css2?family=Recursive:MONO@1&display=swap">
 <style>
   :root {
     color-scheme: light;
@@ -244,8 +248,13 @@
 
   <div class="outer">
     <div class="controls">
-      <label class="toggle"><input type="checkbox" id="lights"> Lights off</label>
-      <button type="button" id="color">Cycle color</button>
+      <label class="toggle">
+				<input type="checkbox" id="lights"> 
+				Lights off
+			</label>
+      <button type="button" id="color">
+				Cycle color
+			</button>
     </div>
     <main>
       <h1>Andrew Warkentin</h1>
@@ -258,39 +267,134 @@
       </nav>
 
       <section class="now">
-        <div class="now-head"><h2><a href="https://nowpage.co/what-is-a-now-page" target="_blank">Now</a></h2><time id="clock"></time></div>
+        <div class="now-head">
+					<h2>
+						<a href="https://nowpage.co/what-is-a-now-page" target="_blank">
+							Now
+						</a>
+					</h2>
+					<time id="clock"></time>
+				</div>
         <ul>
-          <li><span>job applications</span> <small>zzz</small></li>
-          <li><span>game-programming with love2d</span> <small><a href="https://www.love2d.org/" target="_blank">love2d</a></small></li>
-          <li><span>Adding movies to</span> <small><a href="https://letterboxd.com/DONTTESTME/" target="_blank">my letterboxd</a></small></li>
-          <li><span>this website!</span></li>
+          <li>
+						<span>job applications</span> <small>zzz</small>
+					</li>
+          <li>
+						<span>
+							game-programming with love2d
+						</span> 
+						<small>
+							<a href="https://www.love2d.org/" target="_blank">
+								love2d
+							</a>
+						</small>
+					</li>
+          <li>
+						<span>
+							Adding movies to
+						</span> 
+						<small>
+							<a href="https://letterboxd.com/DONTTESTME/" target="_blank">
+								my letterboxd
+							</a>
+						</small>
+					</li>
+          <li>
+						<span>
+							this website!
+						</span>
+					</li>
         </ul>
       </section>
-
-      <p class="contact"><span id="address">Contact [at] myemail [dot] com</span>
-        <button type="button" id="copy">Copy</button></p>
-
+      <p class="contact">
+			<span id="address">
+				Contact [at] myemail [dot] com
+			</span>
+        <button type="button" id="copy">
+					Copy
+				</button>
+			</p>
     </main>
   </div>
-
   <!-- Projects pop-up -->
   <dialog id="projects" aria-labelledby="projects-title">
     <button type="button" class="close">Close</button>
     <h2 id="projects-title">Projects</h2>
-
     <!-- data-shots: screenshot files, separated by commas -->
+		<!--Durak -->
     <article>
-      <h3>Durak <small><a href="https://github.com/TESTMEEEE/durak" target="_blank">github</a> <a href="https://crates.io/crates/durak" target="_blank">crates.io</a></small></h3>
+      <h3>Durak <small>
+					<a href="https://github.com/TESTMEEEE/durak" target="_blank">
+						github
+					</a> 
+					<a href="https://crates.io/crates/durak" target="_blank">
+						crates.io
+					</a>
+
+				</small>
+
+			</h3>
       <p>A classic card game against a computer opponent with a Terminal User Interface.</p>
-      <p>Made with <a href="https://rust-lang.org/" target="_blank">Rust</a>, <a href="https://crates.io/crates/crossterm" target="_blank">Crossterm</a>, and <a href="https://ratatui.rs/" target="_blank">Ratatui</a>.</p>
-      <button type="button" class="shots" data-name="Durak" data-shots="screenshots/durak-1.png,screenshots/durak-2.png,screenshots/durak-3.png">Screenshots</button>
+      <p>Made with 
+			<a href="https://rust-lang.org/" target="_blank">
+				Rust</a>, <a href="https://crates.io/crates/crossterm" target="_blank">
+				Crossterm
+			</a>, and 
+			<a href="https://ratatui.rs/" target="_blank">
+				Ratatui
+			</a>.
+			</p>
+      <button 
+				type="button" 
+				class="shots" 
+				data-name="Durak" 
+				data-shots="screenshots/durak-1.png,screenshots/durak-2.png,screenshots/durak-3.png">
+				Screenshots
+			</button>
     </article>
 
+		<!-- Monkey Compiler -->
     <article>
-      <h3>Monkey Compiler <small><a href="https://github.com/TESTMEEEE/monkey-odin" target="_blank">github</a></small></h3>
-      <p>Compiler for the <a href="https://monkeylang.org/" target="_blank">Monkey Programming Language</a></p>
-      <button type="button" class="shots" data-name="Monkey Compiler" data-shots="screenshots/monkey-1.png">Screenshots</button>
+      <h3>
+				Monkey Compiler 
+				<small>
+					<a 
+						href="https://github.com/TESTMEEEE/monkey-odin" 
+						target="_blank">
+						github
+					</a>
+
+				</small>
+
+			</h3>
+      <p>Compiler for the 
+			<a href="https://monkeylang.org/" target="_blank">
+				Monkey Programming Language
+			</a>
+			</p>
+      <button 
+				type="button" 
+				class="shots" 
+				data-name="Monkey Compiler" 
+				data-shots="screenshots/monkey-1.png">
+				Screenshots
+			</button>
     </article>
+
+		<article>
+			<h3>Tyto Programming Language<small>
+					<a href="https://github.com/TESTMEEEE/tyto" target="_blank">
+						github
+					</a>
+					<a href="https://testmeeee.github.io/tyto/zig-out/web/" target="_blank">
+						repl
+					</a>
+				</small>
+			</h3>
+			<p>Programming language and compiler that compiles to WASM with a online REPL.</p>
+		</article>
+
+
   </dialog>
 
   <!-- Image viewer, opens on top of Projects -->
@@ -370,13 +474,15 @@ viewer.addEventListener("keydown", e => {
 // wiki: WikiWords (two or more capitalized words joined) become links
 const wiki = {
   FrontPage: "Welcome to my wiki. Start with my ProjectList, or see the NowPage.",
-  ProjectList: "Things I have made: DurakGame and MonkeyCompiler. There is also ThisWebsite.",
+  ProjectList: "Things I have made: DurakGame, MonkeyCompiler, TytoLang. There is also ThisWebsite.",
   NowPage: "Job applications, GameProgramming, adding movies to my letterboxd and ThisWebsite.",
   DurakGame: "A card game in Rust with a terminal interface. Back to the ProjectList.",
   MonkeyCompiler: "A compiler for the Monkey language. Back to the ProjectList.",
   GameProgramming: "Currently making games with love2d. Related: NowPage.",
   ThisWebsite: "HTML, CSS and a WebGL GrainShader.",
-  GrainShader: "Layered value noise, warped and jittered into fine dots. Part of ThisWebsite."
+  GrainShader: "Layered value noise, warped and jittered into fine dots. Part of ThisWebsite.",
+	TytoLang: "Programming language that compiles directly to wasm bytecode. Related: TytoOwl",
+	TytoOwl: "Tyto owls are a genus of owls in the family Tyonidae. Some common names are 'common barn owl' 'masked owl' and 'sooty owl'",
 };
 const pages = document.getElementById("pages");
 const openPage = name => {
